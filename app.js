@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
-  // 1. ข้อมูลธีมหลัก 4 รูปแบบ และจานสี 12 เฉดสีครบทุกโทน
+  // 1. ข้อมูลธีมหลัก 4 รูปแบบ และแหล่งข้อมูลจานสีหลัก (Master Shade Source)
   // ==========================================
   const baseThemes = {
     abyssal:  { label: 'ABYSSAL',   defaultHex: '#38bdf8' },
@@ -24,12 +24,17 @@ document.addEventListener('DOMContentLoaded', () => {
     { name: 'Teal Cyan',  hex: '#2dd4bf' }
   ];
 
+  // แหล่งค้นหาชื่อสีทั้งหมด (รวมสีประจำธีม Titanium #0284c7)
+  const colorNameCatalog = [
+    ...shadePresets,
+    { name: 'Deep Cobalt', hex: '#0284c7' }
+  ];
+
   let activeThemeId = localStorage.getItem('seiko_labs_theme') || 'abyssal';
   if (!baseThemes[activeThemeId]) activeThemeId = 'abyssal';
 
   let activeAccentHex = localStorage.getItem('seiko_custom_accent') || baseThemes[activeThemeId].defaultHex;
 
-  // แปลงรหัสสี HEX เป็น RGB เพื่อคำนวณความโปร่งแสงและความสว่างตัวอักษรบนปุ่ม
   function hexToRgb(hex) {
     const clean = hex.replace('#', '');
     const bigint = parseInt(clean, 16);
@@ -40,6 +45,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
+  // ดึงชื่อเฉดสีจากแหล่งสีหลัก (หากเลือกจาก Color Wheel จะเทียบหาเฉดที่ใกล้เคียงที่สุด)
+  function getShadeNameFromCatalog(targetHex) {
+    const cleanTarget = targetHex.toLowerCase();
+    const exact = colorNameCatalog.find(c => c.hex.toLowerCase() === cleanTarget);
+    if (exact) return exact.name;
+
+    const tRgb = hexToRgb(cleanTarget);
+    let nearestName = 'Custom Shade';
+    let minDistance = Infinity;
+
+    colorNameCatalog.forEach(item => {
+      const cRgb = hexToRgb(item.hex);
+      const dist = Math.hypot(tRgb.r - cRgb.r, tRgb.g - cRgb.g, tRgb.b - cRgb.b);
+      if (dist < minDistance) {
+        minDistance = dist;
+        nearestName = item.name;
+      }
+    });
+
+    return nearestName;
+  }
+
   function applyThemeAndShade(themeId, customHex) {
     activeThemeId = themeId;
     activeAccentHex = customHex.toLowerCase();
@@ -48,7 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
     root.setAttribute('data-theme', activeThemeId);
 
     const { r, g, b } = hexToRgb(activeAccentHex);
-    // คำนวณความสว่าง (Luminance) เพื่อเลือกสีตัวอักษรบนปุ่มให้ตัดกันชัดเจน
     const brightness = (r * 299 + g * 587 + b * 114) / 1000;
     const contrastText = brightness > 145 ? '#03060e' : '#ffffff';
 
@@ -57,27 +83,32 @@ document.addEventListener('DOMContentLoaded', () => {
     root.style.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, 0.16)`);
     root.style.setProperty('--border-strong', `rgba(${r}, ${g}, ${b}, 0.58)`);
 
-    // บันทึกค่าลง localStorage เพื่อซิงก์ร่วมกันทั้งเครือข่าย
     localStorage.setItem('seiko_labs_theme', activeThemeId);
     localStorage.setItem('seiko_custom_accent', activeAccentHex);
 
-    // อัปเดตข้อความแสดงสถานะทุกจุด
+    const defaultThemeHex = baseThemes[activeThemeId].defaultHex.toLowerCase();
+    const isUsingDefaultThemeShade = (activeAccentHex === defaultThemeHex);
+
     const upperHex = activeAccentHex.toUpperCase();
     const themeTitle = baseThemes[activeThemeId].label;
+    const shadeTitle = getShadeNameFromCatalog(activeAccentHex).toUpperCase();
 
-    document.getElementById('themeLabel').textContent = themeTitle;
-    document.getElementById('syncThemeReadout').textContent = `${themeTitle} (${upperHex})`;
-    document.getElementById('activeHexBadge').textContent = upperHex;
+    // ปุ่มบน Header แสดงชื่อธีมหรือชื่อเฉดสี
+    document.getElementById('themeLabel').textContent = isUsingDefaultThemeShade ? themeTitle : shadeTitle;
+
+    // ช่องซิงก์เฉดสี (ACTIVE THEME & SHADE) แสดงชื่อเฉดสีจากแหล่งสีหลักแทนคำว่า ABYSSAL
+    document.getElementById('syncThemeReadout').textContent = `${shadeTitle} (${upperHex})`;
+    document.getElementById('activeHexBadge').textContent = `${shadeTitle} • ${upperHex}`;
     document.getElementById('nativeColorPicker').value = activeAccentHex;
 
-    // อัปเดตไฮไลต์แถวในตารางธีมหลัก
+    // อัปเดตตารางธีมหลัก: แสดง "✓ กำลังใช้งาน" เฉพาะเมื่อใช้สีมาตรฐานของธีมนั้น
     document.querySelectorAll('[data-theme-row]').forEach(row => {
-      const isCurrent = row.dataset.themeRow === activeThemeId;
-      row.classList.toggle('active-theme-row', isCurrent);
+      const isMatch = isUsingDefaultThemeShade && (row.dataset.themeRow === activeThemeId);
+      row.classList.toggle('active-theme-row', isMatch);
       const btn = row.querySelector('.btn-select-theme');
       if (btn) {
-        btn.classList.toggle('is-current', isCurrent);
-        btn.textContent = isCurrent ? '✓ กำลังใช้งาน' : 'เลือกธีมนี้';
+        btn.classList.toggle('is-current', isMatch);
+        btn.textContent = isMatch ? '✓ กำลังใช้งาน' : 'เลือกธีมนี้';
       }
     });
 
@@ -109,7 +140,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-set-theme]').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetTheme = btn.dataset.setTheme;
-      // เมื่อเปลี่ยนธีมหลัก ให้ใช้เฉดสีมาตรฐานของธีมนั้นก่อน (และผู้ใช้สามารถกดเลือกเฉดสีทับต่อได้ทันที)
       applyThemeAndShade(targetTheme, baseThemes[targetTheme].defaultHex);
     });
   });
@@ -126,7 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
     applyThemeAndShade('abyssal', baseThemes.abyssal.defaultHex);
   });
 
-  // เริ่มต้นโหลดธีมและเฉดสี
   applyThemeAndShade(activeThemeId, activeAccentHex);
 
   // ==========================================
