@@ -3,299 +3,262 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SEIKOLEARN — Interactive Learning Labs &amp; Simulators</title>
+  <title>SEIKO KAMINARI — Master Digital Ecosystem &amp; Portal Hub</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23040811'/%3E%3Cpolygon points='56,14 26,56 48,56 42,86 74,44 52,44' fill='%2338bdf8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-  <!-- GLOBAL HEADER -->
-  <header class="portal-header">
-    <div class="brand-group">
-      <a class="btn-nav" href="https://chanatpakorn3757.github.io/SeikoKaminari/" title="กลับพอร์ทัลหลัก SEIKO KAMINARI">⚡ KAMINARI</a>
-      <div class="brand">
-        <h1>SEIKOLEARN <span class="topic-pill">INTERACTIVE LEARNING LABS</span></h1>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="master-header">
+    <div class="brand-wrap">
+      <div class="logo-emblem">⚡</div>
+      <div class="brand-text">
+        <h1>SEIKO KAMINARI</h1>
+        <span class="sub-tag">MASTER DIGITAL ECOSYSTEM • CENTRAL HUB</span>
       </div>
     </div>
 
-    <div class="header-controls">
+    <div class="header-actions">
       <div class="search-box">
         <span class="search-icon">⌕</span>
-        <input type="text" id="moduleSearchInput" placeholder="ค้นหาบทเรียนหรือห้องทดลอง...">
+        <input type="text" id="globalSearchInput" placeholder="ค้นหาพอร์ทัล หรือ บทเรียนใน SeikoLearn...">
       </div>
-      <button class="btn-nav" id="themeBtn" title="เปลี่ยนธีมสี">
+      <a class="btn-control" href="#themeStudio" title="ไปที่ตารางปรับเปลี่ยนธีมและเฉดสี">
         <span class="theme-dot"></span>
         <span id="themeLabel">ABYSSAL</span>
-      </button>
+      </a>
     </div>
   </header>
 
-  <main class="portal-container">
+  <main class="master-container">
     <!-- HERO SECTION -->
     <section class="hero-banner">
       <div class="hero-content">
         <div class="status-ticker">
           <span class="pulse-dot"></span>
-          <span>SEIKO KAMINARI // DIVISION 01 • 10 INTERACTIVE MODULES ONLINE</span>
+          <span>NETWORK STATUS: ALL SYSTEMS OPERATIONAL • GITHUB PAGES CLOUD</span>
         </div>
-        <h2>ห้องปฏิบัติการเรียนรู้เชิงโต้ตอบ<br><span class="highlight-text">SEIKOLEARN PORTAL</span></h2>
+        <h2>ศูนย์กลางรวมระบบดิจิทัลและห้องปฏิบัติการเรียนรู้<br><span class="highlight-text">SEIKO KAMINARI NETWORK</span></h2>
         <p>
-          ศูนย์รวมสื่อการเรียนรู้และการจำลองสถานการณ์จริง ครอบคลุม 4 หมวดวิชาหลัก พร้อมซิงก์ธีมและเฉดสีอัตโนมัติร่วมกับศูนย์กลาง <strong>Seiko Kaminari</strong>
+          พอร์ทัลหลักสำหรับเข้าถึงคลังสื่อการเรียนรู้เชิงโต้ตอบ <strong>SeikoLearn</strong> โครงงานวิศวกรรม และเครื่องมือดิจิทัลทั้งหมดในเครือข่ายเดียว
         </p>
+        <div class="hero-cta-row">
+          <a class="btn-primary" href="https://chanatpakorn3757.github.io/SeikoKam/">
+            ⚡ เข้าสู่ SEIKOLEARN PORTAL หลัก →
+          </a>
+          <a class="btn-secondary" href="#themeStudio">
+            🎨 ปรับแต่งธีม &amp; เฉดสีระบบ
+          </a>
+        </div>
       </div>
 
       <div class="hero-telemetry">
         <div class="tele-card">
-          <span class="tele-label">ACTIVE SHADE SYNC</span>
-          <strong class="tele-value" id="syncShadeReadout">SKY BLUE (#38BDF8)</strong>
-          <span class="tele-sub">ซิงก์จาก Seiko Kaminari อัตโนมัติ</span>
+          <span class="tele-label">PRIMARY PORTAL</span>
+          <strong class="tele-value">SEIKOLEARN</strong>
+          <span class="tele-sub">Interactive Learning Labs</span>
         </div>
         <div class="tele-card">
-          <span class="tele-label">CURRICULUM SCOPE</span>
-          <strong class="tele-value">4 DIVISIONS</strong>
-          <span class="tele-sub">Science • Math • English • Music</span>
+          <span class="tele-label">ACTIVE LAB MODULES</span>
+          <strong class="tele-value">10+ APPS</strong>
+          <span class="tele-sub">Math • Science • Lang • Music</span>
+        </div>
+        <div class="tele-card">
+          <span class="tele-label">ACTIVE THEME &amp; SHADE</span>
+          <strong class="tele-value" id="syncThemeReadout">SKY BLUE (#38BDF8)</strong>
+          <span class="tele-sub">บันทึกและซิงก์ค่าสีอัตโนมัติ</span>
         </div>
       </div>
     </section>
 
-    <!-- CATEGORY FILTER BAR -->
-    <div class="filter-bar" id="categoryFilterBar">
-      <button class="f-pill active" data-cat="all">ALL LABS (ทั้งหมด)</button>
-      <button class="f-pill" data-cat="science">SCIENCE &amp; PHYSICS</button>
-      <button class="f-pill" data-cat="math">MATHEMATICS</button>
-      <button class="f-pill" data-cat="language">ENGLISH LANGUAGE</button>
-      <button class="f-pill" data-cat="music">THAI MUSIC</button>
-    </div>
-
-    <!-- ==========================================
-         หมวด 1: SCIENCE & PHYSICS (วิทยาศาสตร์และฟิสิกส์)
-         ========================================== -->
-    <section class="portal-section" data-section="science">
-      <div class="section-head">
-        <div class="sh-left">
-          <span class="sec-num">01</span>
-          <h3>SCIENCE &amp; PHYSICS (วิทยาศาสตร์และฟิสิกส์)</h3>
+    <!-- ============================================================
+         THEME & SHADE STUDIO (ตารางปรับเปลี่ยน Theme และเลือกเฉดสี)
+         ============================================================ -->
+    <section class="theme-studio-section" id="themeStudio">
+      <div class="section-header">
+        <div>
+          <span class="sec-kicker">SYSTEM INTERFACE // THEME &amp; CHROMA MATRIX</span>
+          <h3>ตารางปรับเปลี่ยนธีมหลักและเลือกเฉดสีอิสระ</h3>
         </div>
-        <span class="badge-count">4 ONLINE</span>
+        <button class="btn-reset-shade" id="resetDefaultThemeBtn">↺ รีเซ็ตเป็นค่าเริ่มต้น (ABYSSAL)</button>
       </div>
 
-      <div class="cards-grid">
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Science-laboratory-apparatus/" data-search="science lab apparatus glassware บีกเกอร์ หลอดทดลอง">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">🧪</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>Science Laboratory Apparatus</h4>
-            <p>ห้องปฏิบัติการอุปกรณ์วิทยาศาสตร์ 3D/2D วิธีการใช้งาน ข้อควรระวัง และแบบทดสอบ</p>
-          </div>
-          <div class="m-footer">
-            <span class="cat-label">LABORATORY TOOLS</span>
-            <span class="launch-cta">LAUNCH →</span>
-          </div>
-        </a>
-
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Ohms-law-simulator/" data-search="physics ohm law circuit voltage current resistance กฎของโอห์ม">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">V=IR</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>Ohm's Law &amp; Circuit Simulator</h4>
-            <p>จำลองวงจรไฟฟ้า กฎของโอห์ม ปรับค่าความต่างศักย์และความต้านทานแบบเรียลไทม์</p>
-          </div>
-          <div class="m-footer">
-            <span class="cat-label">ELECTRICITY</span>
-            <span class="launch-cta">LAUNCH →</span>
-          </div>
-        </a>
-
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Projectile-motion-lab/" data-search="physics projectile motion angle velocity การเคลื่อนที่แบบโพรเจกไทล์">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">🚀</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>Projectile Motion Lab</h4>
-            <p>ห้องทดลองการเคลื่อนที่วิถีโค้ง ปรับมุมยิง ความเร็วต้น และแรงโน้มถ่วง</p>
-          </div>
-          <div class="m-footer">
-            <span class="cat-label">MECHANICS</span>
-            <span class="launch-cta">LAUNCH →</span>
-          </div>
-        </a>
-
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Periodic-table-explorer/" data-search="chemistry periodic table elements ตารางธาตุ">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">⚛</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>Periodic Table Explorer</h4>
-            <p>ตารางธาตุเชิงโต้ตอบ แสดงการจัดเรียงอิเล็กตรอน มวลอะตอม และสมบัติของธาตุ</p>
-          </div>
-          <div class="m-footer">
-            <span class="cat-label">CHEMISTRY</span>
-            <span class="launch-cta">LAUNCH →</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         หมวด 2: MATHEMATICS (คณิตศาสตร์)
-         ========================================== -->
-    <section class="portal-section" data-section="math">
-      <div class="section-head">
-        <div class="sh-left">
-          <span class="sec-num">02</span>
-          <h3>MATHEMATICS (คณิตศาสตร์)</h3>
+      <div class="theme-studio-grid">
+        <!-- ตารางเลือก 4 ธีมหลักของระบบ -->
+        <div class="table-wrap">
+          <table class="theme-matrix-table">
+            <thead>
+              <tr>
+                <th>ธีมระบบ (Base Theme)</th>
+                <th>โทนพื้นหลัง / คอนทราสต์</th>
+                <th>เฉดสีมาตรฐาน</th>
+                <th>สถานะ / เลือกใช้งาน</th>
+              </tr>
+            </thead>
+            <tbody id="baseThemeTableBody">
+              <tr data-theme-row="abyssal">
+                <td><strong>ABYSSAL</strong></td>
+                <td>น้ำเงินเข้มลึก (Deep Navy Dark)</td>
+                <td><span class="swatch-pill" style="--sw:#38bdf8;">#38BDF8 Sky</span></td>
+                <td><button class="btn-select-theme" data-set-theme="abyssal">เลือกธีมนี้</button></td>
+              </tr>
+              <tr data-theme-row="phosphor">
+                <td><strong>PHOSPHOR</strong></td>
+                <td>เขียวมรกตมืด (Emerald Terminal)</td>
+                <td><span class="swatch-pill" style="--sw:#4ade80;">#4ADE80 Green</span></td>
+                <td><button class="btn-select-theme" data-set-theme="phosphor">เลือกธีมนี้</button></td>
+              </tr>
+              <tr data-theme-row="amber">
+                <td><strong>AMBER CRT</strong></td>
+                <td>น้ำตาลเข้มอมทอง (Warm Retro CRT)</td>
+                <td><span class="swatch-pill" style="--sw:#fbbf24;">#FBBF24 Amber</span></td>
+                <td><button class="btn-select-theme" data-set-theme="amber">เลือกธีมนี้</button></td>
+              </tr>
+              <tr data-theme-row="titanium">
+                <td><strong>TITANIUM</strong></td>
+                <td>สว่างคมชัด (Clean Daylight Light)</td>
+                <td><span class="swatch-pill" style="--sw:#0284c7;">#0284C7 Cobalt</span></td>
+                <td><button class="btn-select-theme" data-set-theme="titanium">เลือกธีมนี้</button></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <span class="badge-count">3 ONLINE • 1 UPCOMING</span>
-      </div>
 
-      <div class="cards-grid">
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Set-union-intersection/" data-search="math set union intersection venn diagram เซต ยูเนียน อินเตอร์เซกชัน">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">A∪B</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>Set, Union &amp; Intersection Lab (เรื่องเซต)</h4>
-            <p>จำลองแผนภาพเวนน์-ออยเลอร์ (Venn Diagram) แรเงาพื้นที่ A∪B, A∩B, A−B, A' พร้อมตัวอย่างโจทย์ปัญหา</p>
+        <!-- แผงเลือกเฉดสีอิสระครบทุกเฉด -->
+        <div class="shade-picker-panel">
+          <div class="sp-header">
+            <h4>ปรับแต่งเฉดสีหลัก (Custom Accent Shade)</h4>
+            <span class="hex-readout" id="activeHexBadge">SKY BLUE • #38BDF8</span>
           </div>
-          <div class="m-footer">
-            <span class="cat-label">SET THEORY</span>
-            <span class="launch-cta">LAUNCH →</span>
-          </div>
-        </a>
+          <p class="sp-desc">
+            เลือกเฉดสีที่ต้องการจากตารางจานสีครบทุกโทน หรือจิ้มเลือกสีอิสระจากวงล้อสี (Color Wheel) เพื่อปรับสีปุ่ม กรอบ และไฮไลต์ทั้งหน้าเว็บทันที
+          </p>
 
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Trigonometry-unit-circle/" data-search="math trigonometry sin cos tan unit circle วงกลมหนึ่งหน่วย">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">sinθ</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>Trigonometry &amp; Unit Circle Lab</h4>
-            <p>สำรวจค่า sin, cos, tan บนวงกลมหนึ่งหน่วยและกราฟฟังก์ชันตรีโกณมิติแบบโต้ตอบ</p>
-          </div>
-          <div class="m-footer">
-            <span class="cat-label">TRIGONOMETRY</span>
-            <span class="launch-cta">LAUNCH →</span>
-          </div>
-        </a>
+          <!-- ตารางจานสีครบทุกเฉด (12 เฉดสีหลัก) -->
+          <div class="shade-grid" id="shadePaletteGrid"></div>
 
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Quadratic-function-grapher/" data-search="math parabola quadratic graph พาราโบลา กราฟฟังก์ชันกำลังสอง">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">f(x)</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>Quadratic Function &amp; Parabola Lab</h4>
-            <p>วิเคราะห์จุดยอด แกนสมมาตร และจุดตัดแกนของกราฟพาราโบลา y = ax² + bx + c</p>
-          </div>
-          <div class="m-footer">
-            <span class="cat-label">ALGEBRA</span>
-            <span class="launch-cta">LAUNCH →</span>
-          </div>
-        </a>
-
-        <div class="module-card upcoming" data-search="math matrix vector calculus">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">[M]</div>
-              <span class="status-pill">COMING SOON</span>
-            </div>
-            <h4>Matrix &amp; Linear Transformation Lab</h4>
-            <p>การคูณเมทริกซ์ ดีเทอร์มิแนนต์ และการแปลงเชิงเส้นบนระนาบพิกัดฉาก</p>
-          </div>
-          <div class="m-footer">
-            <span class="cat-label">LINEAR ALGEBRA</span>
-            <span class="launch-cta">IN QUEUE</span>
+          <!-- ตัวเลือกสีอิสระแบบละเอียด (Full Spectrum Picker) -->
+          <div class="custom-wheel-row">
+            <label for="nativeColorPicker" class="wheel-label">
+              <span>🎨 จิ้มเลือกเฉดสีอิสระ (Full Spectrum):</span>
+              <input type="color" id="nativeColorPicker" value="#38bdf8">
+            </label>
+            <button class="btn-apply-auto" id="syncThemeShadeBtn" title="คืนค่าเฉดสีตามธีมหลักที่เลือก">
+              ใช้สีประจำธีม
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         หมวด 3: ENGLISH LANGUAGE (ภาษาอังกฤษ)
-         ========================================== -->
-    <section class="portal-section" data-section="language">
-      <div class="section-head">
-        <div class="sh-left">
-          <span class="sec-num">03</span>
-          <h3>ENGLISH LANGUAGE (ภาษาอังกฤษ)</h3>
+    <!-- FEATURED FLAGSHIP PORTAL: SEIKOLEARN -->
+    <section class="flagship-section" id="divisions">
+      <div class="section-header">
+        <div>
+          <span class="sec-kicker">DIVISION 01 // FLAGSHIP EDUCATION HUB</span>
+          <h3>พอร์ทัลหลัก: SEIKOLEARN (Interactive Learning Labs)</h3>
         </div>
-        <span class="badge-count">2 ONLINE</span>
+        <span class="online-badge">● ONLINE &amp; ACTIVE</span>
       </div>
 
-      <div class="cards-grid">
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/English-12-tenses/" data-search="english 12 tenses grammar timeline ไวยากรณ์">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">12T</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>12 English Tenses Interactive Timeline</h4>
-            <p>เส้นเวลาเปรียบเทียบโครงสร้างและหลักการใช้ 12 Tenses พร้อมแบบฝึกหัดวิเคราะห์ประโยค</p>
+      <div class="flagship-card" data-search="seikolearn seikokam education math science english khlui set union intersection tenses">
+        <div class="flagship-main">
+          <div class="flagship-badge-row">
+            <span class="core-pill">CORE PORTAL</span>
+            <span class="repo-path">SEIKOLEARN • INTERACTIVE LABS</span>
           </div>
-          <div class="m-footer">
-            <span class="cat-label">GRAMMAR TIMELINE</span>
-            <span class="launch-cta">LAUNCH →</span>
-          </div>
-        </a>
+          <h4>SEIKOLEARN — ห้องปฏิบัติการเรียนรู้เชิงโต้ตอบครบวงจร</h4>
+          <p>
+            ศูนย์รวมเว็บแอปพลิเคชันเพื่อการศึกษาและการจำลองสถานการณ์จริง ครอบคลุม 4 หมวดวิชาหลัก ได้แก่ วิทยาศาสตร์และฟิสิกส์ (Science &amp; Physics), คณิตศาสตร์ (Mathematics), ภาษาอังกฤษ (English Language) และดนตรีไทย (Thai Music)
+          </p>
 
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Irregular-verbs-trainer/" data-search="english irregular verbs v1 v2 v3 กริยา 3 ช่อง">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">V1-3</div>
-              <span class="status-pill live">● ONLINE</span>
+          <!-- QUICK ACCESS SUB-MODULES INSIDE SEIKOLEARN -->
+          <div class="quick-links-wrap">
+            <span class="ql-title">ทางลัดเข้าสู่โมดูลล่าสุดใน SeikoLearn:</span>
+            <div class="ql-grid">
+              <a class="ql-chip" href="https://chanatpakorn3757.github.io/Set-union-intersection/">
+                <span>A∪B</span> Set, Union &amp; Intersection Lab
+              </a>
+              <a class="ql-chip" href="https://chanatpakorn3757.github.io/Khlui-thai/">
+                <span>ขลุ่ย</span> ขลุ่ยเพียงออ &amp; เขมรพายเรือ
+              </a>
+              <a class="ql-chip" href="https://chanatpakorn3757.github.io/English-12-tenses/">
+                <span>12T</span> 12 English Tenses Lab
+              </a>
             </div>
-            <h4>Irregular Verbs &amp; Flashcard Trainer</h4>
-            <p>คลังคำกริยา 3 ช่อง (V1-V2-V3) แยกตามหมวดการผันเสียง พร้อมโหมดทดสอบความจำ</p>
           </div>
-          <div class="m-footer">
-            <span class="cat-label">VOCABULARY</span>
-            <span class="launch-cta">LAUNCH →</span>
+        </div>
+
+        <div class="flagship-side">
+          <div class="domain-stats">
+            <div><strong>4</strong><span>หมวดวิชาหลัก</span></div>
+            <div><strong>10</strong><span>ห้องทดลองออนไลน์</span></div>
+            <div><strong>12+</strong><span>เฉดสีปรับแต่ง</span></div>
           </div>
-        </a>
+          <a class="btn-launch-big" href="https://chanatpakorn3757.github.io/SeikoKam/">
+            เปิดพอร์ทัล SEIKOLEARN ↗
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         หมวด 4: THAI MUSIC (ดนตรีไทย)
-         ========================================== -->
-    <section class="portal-section" data-section="music">
-      <div class="section-head">
-        <div class="sh-left">
-          <span class="sec-num">04</span>
-          <h3>THAI MUSIC (ดนตรีไทย)</h3>
+    <!-- EXPANSION DIVISIONS -->
+    <section class="divisions-section">
+      <div class="section-header">
+        <div>
+          <span class="sec-kicker">DIVISION 02 // NETWORK EXPANSION SLOTS</span>
+          <h3>ส่วนขยายระบบงานและโปรเจกต์ในเครือ SEIKO KAMINARI</h3>
         </div>
-        <span class="badge-count">1 ONLINE</span>
+        <span class="queue-badge">READY FOR DEPLOYMENT</span>
       </div>
 
-      <div class="cards-grid">
-        <a class="module-card live" href="https://chanatpakorn3757.github.io/Khlui-thai/" data-search="thai music khlui flute ขลุ่ยเพียงออ เขมรพายเรือ">
-          <div class="card-main">
-            <div class="m-top">
-              <div class="m-icon">ขลุ่ย</div>
-              <span class="status-pill live">● ONLINE</span>
-            </div>
-            <h4>ขลุ่ยเพียงออ &amp; โน้ตเพลงเขมรพายเรือ</h4>
-            <p>จำลองการเป่าขลุ่ยเพียงออ 7 รู พร้อมผังการปิดนิ้วและระบบเสียง Web Audio Synthesizer</p>
+      <div class="divisions-grid" id="divisionsGrid">
+        <div class="div-card upcoming" data-search="engineering iot hardware esp32 embedded">
+          <div class="div-top">
+            <span class="div-icon">⚙</span>
+            <span class="div-status">SLOT 02 • STANDBY</span>
           </div>
-          <div class="m-footer">
-            <span class="cat-label">THAI INSTRUMENT</span>
-            <span class="launch-cta">LAUNCH →</span>
+          <h4>KAMINARI // ENGINEERING &amp; IoT</h4>
+          <p>พื้นที่สำหรับรวบรวมโครงงานไมโครคอนโทรลเลอร์ (ESP32 / Arduino), ระบบเซนเซอร์ และแดชบอร์ดควบคุมฮาร์ดแวร์</p>
+          <div class="div-footer">
+            <span>HARDWARE &amp; EMBEDDED</span>
+            <span>EXPANSION READY</span>
           </div>
-        </a>
+        </div>
+
+        <div class="div-card upcoming" data-search="dev tools utilities calculator converter">
+          <div class="div-top">
+            <span class="div-icon">⌘</span>
+            <span class="div-status">SLOT 03 • STANDBY</span>
+          </div>
+          <h4>KAMINARI // WEB UTILITIES &amp; TOOLS</h4>
+          <p>พื้นที่สำหรับเว็บเครื่องมือคำนวณ ตัวแปลงข้อมูล และแอปพลิเคชันช่วยจัดการงานประจำวัน</p>
+          <div class="div-footer">
+            <span>PRODUCTIVITY SUITE</span>
+            <span>EXPANSION READY</span>
+          </div>
+        </div>
+
+        <div class="div-card upcoming" data-search="archive portfolio gallery media">
+          <div class="div-top">
+            <span class="div-icon">◈</span>
+            <span class="div-status">SLOT 04 • STANDBY</span>
+          </div>
+          <h4>KAMINARI // CREATIVE &amp; ARCHIVE</h4>
+          <p>คลังจัดแสดงผลงานออกแบบ บทความวิชาการ และเอกสารประกอบการเรียนรู้ในเครือข่าย</p>
+          <div class="div-footer">
+            <span>KNOWLEDGE ARCHIVE</span>
+            <span>EXPANSION READY</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="portal-footer">
-    <div><strong>SEIKOLEARN</strong> • INTERACTIVE LEARNING DIVISION</div>
-    <div>PART OF <strong>SEIKO KAMINARI</strong> ECOSYSTEM</div>
+  <footer class="master-footer">
+    <div><strong>SEIKO KAMINARI</strong> • CENTRAL MASTER PORTAL</div>
+    <div>HOSTED ON GITHUB PAGES • CONNECTED TO <strong>SEIKOLEARN</strong></div>
   </footer>
 
   <script src="app.js?v=4"></script>
