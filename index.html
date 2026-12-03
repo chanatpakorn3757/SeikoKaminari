@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SEIKO KAMINARI — Master Digital Ecosystem &amp; Main</title>
+  <title>SEIKO KAMINARI — Master Digital Ecosystem &amp; Portal Hub</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23040811'/%3E%3Cpolygon points='56,14 26,56 48,56 42,86 74,44 52,44' fill='%2338bdf8'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -24,10 +24,10 @@
         <span class="search-icon">⌕</span>
         <input type="text" id="globalSearchInput" placeholder="ค้นหาพอร์ทัล หรือ บทเรียนใน SeikoLearn...">
       </div>
-      <button class="btn-control" id="themeBtn" title="เปลี่ยนธีมสีทั้งเครือข่าย">
+      <a class="btn-control" href="#themeStudio" title="ไปที่ตารางปรับเปลี่ยนธีมและเฉดสี">
         <span class="theme-dot"></span>
         <span id="themeLabel">ABYSSAL</span>
-      </button>
+      </a>
     </div>
   </header>
 
@@ -41,14 +41,14 @@
         </div>
         <h2>ศูนย์กลางรวมระบบดิจิทัลและห้องปฏิบัติการเรียนรู้<br><span class="highlight-text">SEIKO KAMINARI NETWORK</span></h2>
         <p>
-          ศูนย์รวมการเข้าถึงคลังสื่อการเรียนรู้เชิงโต้ตอบ <strong>SeikoLearn</strong> โครงงานวิศวกรรม และเครื่องมือดิจิทัลทั้งหมดในเครือข่ายเดียว
+          พอร์ทัลหลักสำหรับเข้าถึงคลังสื่อการเรียนรู้เชิงโต้ตอบ <strong>SeikoLearn</strong> โครงงานวิศวกรรม และเครื่องมือดิจิทัลทั้งหมดในเครือข่ายเดียว
         </p>
         <div class="hero-cta-row">
           <a class="btn-primary" href="https://chanatpakorn3757.github.io/SeikoKam/">
             ⚡ เข้าสู่ SEIKOLEARN PORTAL หลัก →
           </a>
-          <a class="btn-secondary" href="#divisions">
-            สำรวจระบบทั้งหมดในเครือข่าย
+          <a class="btn-secondary" href="#themeStudio">
+            🎨 ปรับแต่งธีม &amp; เฉดสีระบบ
           </a>
         </div>
       </div>
@@ -65,9 +65,89 @@
           <span class="tele-sub">Math • Science • Lang • Music</span>
         </div>
         <div class="tele-card">
-          <span class="tele-label">THEME SYNC</span>
-          <strong class="tele-value" id="syncThemeReadout">ABYSSAL</strong>
-          <span class="tele-sub">ซิงก์ธีมอัตโนมัติทุกเว็บย่อย</span>
+          <span class="tele-label">ACTIVE THEME &amp; SHADE</span>
+          <strong class="tele-value" id="syncThemeReadout">ABYSSAL (#38BDF8)</strong>
+          <span class="tele-sub">บันทึกและซิงก์ค่าสีอัตโนมัติ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         THEME & SHADE STUDIO (ตารางปรับเปลี่ยน Theme และเลือกเฉดสี)
+         ============================================================ -->
+    <section class="theme-studio-section" id="themeStudio">
+      <div class="section-header">
+        <div>
+          <span class="sec-kicker">SYSTEM INTERFACE // THEME &amp; CHROMA MATRIX</span>
+          <h3>ตารางปรับเปลี่ยนธีมหลักและเลือกเฉดสีอิสระ</h3>
+        </div>
+        <button class="btn-reset-shade" id="resetDefaultThemeBtn">↺ รีเซ็ตเป็นค่าเริ่มต้น (ABYSSAL)</button>
+      </div>
+
+      <div class="theme-studio-grid">
+        <!-- ตารางเลือก 4 ธีมหลักของระบบ -->
+        <div class="table-wrap">
+          <table class="theme-matrix-table">
+            <thead>
+              <tr>
+                <th>ธีมระบบ (Base Theme)</th>
+                <th>โทนพื้นหลัง / คอนทราสต์</th>
+                <th>เฉดสีมาตรฐาน</th>
+                <th>สถานะ / เลือกใช้งาน</th>
+              </tr>
+            </thead>
+            <tbody id="baseThemeTableBody">
+              <tr data-theme-row="abyssal">
+                <td><strong>ABYSSAL</strong></td>
+                <td>น้ำเงินเข้มลึก (Deep Navy Dark)</td>
+                <td><span class="swatch-pill" style="--sw:#38bdf8;">#38BDF8 Sky</span></td>
+                <td><button class="btn-select-theme" data-set-theme="abyssal">เลือกธีมนี้</button></td>
+              </tr>
+              <tr data-theme-row="phosphor">
+                <td><strong>PHOSPHOR</strong></td>
+                <td>เขียวมรกตมืด (Emerald Terminal)</td>
+                <td><span class="swatch-pill" style="--sw:#4ade80;">#4ADE80 Green</span></td>
+                <td><button class="btn-select-theme" data-set-theme="phosphor">เลือกธีมนี้</button></td>
+              </tr>
+              <tr data-theme-row="amber">
+                <td><strong>AMBER CRT</strong></td>
+                <td>น้ำตาลเข้มอมทอง (Warm Retro CRT)</td>
+                <td><span class="swatch-pill" style="--sw:#fbbf24;">#FBBF24 Amber</span></td>
+                <td><button class="btn-select-theme" data-set-theme="amber">เลือกธีมนี้</button></td>
+              </tr>
+              <tr data-theme-row="titanium">
+                <td><strong>TITANIUM</strong></td>
+                <td>สว่างคมชัด (Clean Daylight Light)</td>
+                <td><span class="swatch-pill" style="--sw:#0284c7;">#0284C7 Cobalt</span></td>
+                <td><button class="btn-select-theme" data-set-theme="titanium">เลือกธีมนี้</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- แผงเลือกเฉดสีอิสระครบทุกเฉด -->
+        <div class="shade-picker-panel">
+          <div class="sp-header">
+            <h4>ปรับแต่งเฉดสีหลัก (Custom Accent Shade)</h4>
+            <span class="hex-readout" id="activeHexBadge">#38BDF8</span>
+          </div>
+          <p class="sp-desc">
+            เลือกเฉดสีที่ต้องการจากตารางจานสีครบทุกโทน หรือจิ้มเลือกสีอิสระจากวงล้อสี (Color Wheel) เพื่อปรับสีปุ่ม กรอบ และไฮไลต์ทั้งหน้าเว็บทันที
+          </p>
+
+          <!-- ตารางจานสีครบทุกเฉด (12 เฉดสีหลัก) -->
+          <div class="shade-grid" id="shadePaletteGrid"></div>
+
+          <!-- ตัวเลือกสีอิสระแบบละเอียด (Full Spectrum Picker) -->
+          <div class="custom-wheel-row">
+            <label for="nativeColorPicker" class="wheel-label">
+              <span>🎨 จิ้มเลือกเฉดสีอิสระ (Full Spectrum):</span>
+              <input type="color" id="nativeColorPicker" value="#38bdf8">
+            </label>
+            <button class="btn-apply-auto" id="syncThemeShadeBtn" title="คืนค่าเฉดสีตามธีมหลักที่เลือก">
+              ใช้สีประจำธีม
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -114,7 +194,7 @@
           <div class="domain-stats">
             <div><strong>4</strong><span>หมวดวิชาหลัก</span></div>
             <div><strong>10</strong><span>ห้องทดลองออนไลน์</span></div>
-            <div><strong>4</strong><span>ธีมสีซิงก์ร่วมกัน</span></div>
+            <div><strong>12+</strong><span>เฉดสีปรับแต่ง</span></div>
           </div>
           <a class="btn-launch-big" href="https://chanatpakorn3757.github.io/SeikoKam/">
             เปิดพอร์ทัล SEIKOLEARN ↗
@@ -181,6 +261,6 @@
     <div>HOSTED ON GITHUB PAGES • CONNECTED TO <strong>SEIKOLEARN</strong></div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
